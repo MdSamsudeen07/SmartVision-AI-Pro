@@ -1,0 +1,38 @@
+body {
+    background: #111827;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+img {
+    border: 4px solid #22c55e;
+    border-radius: 10px;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 60%;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 12px;
+}
+
+th {
+    background: #22c55e;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    background: #22c55e;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
