@@ -1,0 +1,639 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <h2 class="fw-bold">
+                    Welcome Back Admin 
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Monitor attendance, AI insights and student performance in real-time.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <span class="badge bg-primary p-2 fs-6">
+                    SmartVision AI
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    
+    <div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex gap-2 flex-wrap">
+
+        <a href="/add_student"
+        class="btn btn-primary me-2">
+
+        <i class="bi bi-person-plus"></i>
+        Add Student
+
+        </a>
+
+        <a href="/start-attendance"
+        class="btn btn-success me-2">
+        
+        <i class="bi bi-camera-video"></i>
+        Take Attendance
+
+        <a href="/students"
+        class="btn btn-dark">
+
+        <i class="bi bi-file-earmark-pdf"></i>
+        Student Reports
+
+        </a>
+        </div>
+    </div> 
+</div> 
+<div class="row">
+
+    <div class="col-md-4 mb-3 d-flex">
+
+        <div class="card dashboard-card kpi-blue shadow w-100">
+
+        <div class="card-body text-center">
+
+        <i class="bi bi-people-fill fs-1"></i>
+
+        <h6 class="mt-2">
+            Total Students
+        </h6>
+
+        <h1 id="totalStudents"
+        class="fw-bold display-5">
+            {{ total_students }}
+        </h1>
+
+        <small>
+        Registered Students
+        </small>
+
+        </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3 d-flex">
+
+        <div class="card dashboard-card kpi-green shadow w-100">
+            <div class="card-body text-center">
+
+                <i class="bi bi-check-circle-fill fs-1"></i>
+
+                <h6 class="mt-2">
+                    Present Today
+                </h6>
+
+                <h1 id="presentToday"
+                class="fw-bold display-5">
+                    {{ present_today }}
+                </h1>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3 d-flex">
+
+   <div class="card dashboard-card kpi-dark shadow w-100">
+
+        <div class="card-body text-center">
+
+            <i class="bi bi-bar-chart-fill fs-1"></i>
+
+            <h6 class="mt-2">
+                Attendance Rate
+            </h6>
+
+            <h1 id="attendanceRate"
+            class="fw-bold display-5">
+                {{ attendance_rate }}%
+            </h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+<div class="card mt-4 shadow">
+
+    <div class="card-body">
+
+        <h5 class="fw-bold">
+        <i class="bi bi-bar-chart-line-fill me-2"></i>
+        Attendance Analytics
+        </h5>
+
+        <canvas id="attendanceChart"></canvas>
+
+    </div>
+
+</div>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const ctx = document.getElementById("attendanceChart");
+
+        new Chart(ctx, {
+
+            type: "bar",
+
+            data: {
+
+                labels: ["Students", "Today's Attendance"],
+            datasets: [{
+
+                label: "Analytics",
+
+                borderRadius: 10,
+
+                backgroundColor: [
+                    "#2563eb",
+                    "#10b981"
+                ],
+
+                data: [
+                    {{ total_students }},
+                    {{ present_today }}
+                ]
+
+            }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        display: true
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true
+                    }
+
+                }
+
+            }
+
+        });
+
+    });
+    </script>
+
+<div class="card mt-4 shadow">
+
+    <div class="card-header bg-white">
+
+        <h5 class="mb-0">
+            <i class="bi bi-cpu me-2"></i>
+            AI Insights
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card bg-success text-white">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-trophy-fill fs-2"></i>
+
+                        <h6 class="mt-2">
+                            Excellent Students
+                        </h6>
+
+                        <h1 id="excellentStudents"
+                        class="fw-bold">
+                            {{ excellent_count }}
+                        </h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card bg-warning text-dark">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-star-fill fs-2"></i>
+
+                        <h6 class="mt-2">
+                            Good Students
+                        </h6>
+
+                        <h1 id="goodStudents"
+                        class="fw-bold">
+                            {{ good_count }}
+                        </h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card dashboard-card bg-danger text-white">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+
+                        <h6 class="mt-2">
+                            At Risk Students
+                        </h6>
+
+                        <h1 id="warningStudents"
+                        class="fw-bold">
+                            {{ warning_count }}
+                        </h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="col-md-3">
+
+    <div class="card bg-danger text-white shadow">
+
+        <div class="card-body">
+
+            <h5>
+                Intruders Detected
+            </h5>
+
+            <h2>
+                {{ intruder_count }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card mt-4 shadow">
+
+    <div class="card-header">
+
+        <h5>
+            <i class="bi bi-robot"></i>
+            AI Risk Prediction
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Attendance</th>
+                    <th>Risk</th>
+                </tr>
+            </thead>
+
+            <tbody id="riskTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div class="card mt-4 shadow">
+
+    <div class="card-header">
+    <h5 class="mb-0">
+
+    <i class="bi bi-trophy-fill text-warning"></i>
+        Top Performing Students
+
+    </h5>
+    </div>
+
+    <div class="card-body">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Attendance</th>
+            </tr>
+            </thead>
+            {% for student in top_students %}
+
+            <tr>
+                <td>
+                {% if loop.index == 1 %}
+                🥇
+                {% elif loop.index == 2 %}
+                🥈
+                {% elif loop.index == 3 %}
+                🥉
+                {% else %}
+                {{ loop.index }}
+                {% endif %}
+                </td>
+                <td>{{ student[0] }}</td>
+                <td><span class="badge rounded-pill bg-success px-3 py-2">
+                {{ student[1] }}%
+            </span>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RECENT ATTENDANCE ACTIVITY -->
+
+<div class="card mt-4 shadow">
+
+    <div class="card-header">
+
+    <h5 class="mb-0">
+
+    <i class="bi bi-clock-history"></i>
+
+    Recent Attendance Activity
+
+    </h5>
+
+    </div>
+
+<div class="card-body">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Student</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            {% for record in records %}
+
+            <tr>
+
+                <td>{{ record[0] }}</td>
+
+                <td>{{ record[1] }}</td>
+
+                <td>{{ record[2] }}</td>
+
+                <td>
+
+                    {% if record[3] == "Present" %}
+
+                    <span class="badge rounded-pill bg-success px-3 py-2">
+                        Present
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge rounded-pill bg-danger px-3 py-2">
+                        Absent
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        </div>
+    </div>
+</div>
+<!-- MONTHLY ATTENDANCE TREND -->
+
+<div class="card mt-4 shadow">
+
+    <div class="card-header">
+    <h5 class="mb-0">
+
+     <i class="bi bi-graph-up-arrow"></i>
+
+        Monthly Attendance Trend
+
+    </h5>
+    </div>
+
+    <div class="card-body p-4">
+
+        <canvas id="monthlyChart"></canvas>
+
+    </div>
+
+
+
+</div>
+<script>
+
+const monthlyCtx =
+document.getElementById("monthlyChart");
+
+new Chart(monthlyCtx, {
+
+    type: "line",
+
+    data: {
+
+        labels: {{ months|tojson }},
+
+        datasets: [{
+
+                label: "Attendance Records",
+
+                data: {{ attendance_counts|tojson }},
+
+                fill: true,
+
+                tension: 0.4,
+
+                borderWidth: 3,
+
+                borderColor: "#2563eb",
+
+                backgroundColor: "rgba(37,99,235,0.15)"
+
+            }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            title: {
+
+                display: true,
+                text: 'Monthly Attendance Analysis'
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+<script>
+
+async function updateDashboard() {
+
+    const response =
+    await fetch("/api/dashboard");
+
+    const data =
+    await response.json();
+
+    document.getElementById(
+        "totalStudents"
+    ).innerText =
+    data.total_students;
+
+    document.getElementById(
+        "presentToday"
+    ).innerText =
+    data.present_today;
+
+    document.getElementById(
+        "attendanceRate"
+    ).innerText =
+    data.attendance_rate + "%";
+
+    document.getElementById(
+        "excellentStudents"
+    ).innerText =
+    data.excellent_students;
+
+    document.getElementById(
+        "goodStudents"
+    ).innerText =
+    data.good_students;
+
+    document.getElementById(
+        "warningStudents"
+    ).innerText =
+    data.warning_students;
+}
+
+updateDashboard();
+
+setInterval(
+    updateDashboard,
+    10000
+);
+
+</script>
+<script>
+
+fetch("/api/risk-predictions")
+
+.then(response => response.json())
+
+.then(data => {
+
+    let html = "";
+
+    data.forEach(student => {
+
+        html += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.attendance}%</td>
+            <td>${student.risk}</td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("riskTable").innerHTML = html;
+
+});
+
+</script>
+{% endblock %}

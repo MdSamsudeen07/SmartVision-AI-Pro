@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+
+    <div>
+    <h2 class="fw-bold mb-0">
+        Student Management
+    </h2>
+    <small class="text-muted">
+        Manage students, attendance and face datasets
+    </small>
+    </div>
+
+    <a href="/add_student"
+       class="btn btn-success">
+       + Add Student
+    </a>
+
+</div>
+
+    <form method="GET"
+          action="/students"
+          class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by Name or Roll No"
+                class="form-control"
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="card shadow">
+        <div class="table-responsive">
+        <div class="card-body p-0">
+
+        <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Attendance%</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for s in students %}
+
+        <tr>
+
+            <td>
+            <span class="badge bg-secondary">
+                ID-{{ s.id }}
+            </span>
+            </td>
+
+            <td>
+            {% if s.photo %}
+            <img
+                src="{{ url_for('static', filename='photos/' + s.photo) }}"
+                width="60"
+                height="60"
+                style="border-radius:50%; object-fit:cover;">
+            {% else %}
+            No Photo
+            {% endif %}
+            </td>
+
+            <td>
+                <strong>{{ s.name }}</strong>
+            </td>
+
+            <td>{{ s.roll_no }}</td>
+
+            <td>
+                <span class="badge bg-primary">
+                    {{ s.department }}
+                </span>
+            </td>
+
+            <td>{{ s.email }}</td>
+
+            <td style="min-width:220px">
+
+                <div class="progress" style="height:25px;">
+                <div class="
+                {% if s.status == 'Excellent' %}
+                progress-bar bg-success
+                {% elif s.status == 'Good' %}
+                progress-bar bg-warning
+                {% else %}
+                progress-bar bg-danger
+                {% endif %}
+                "
+                style="width: {{ s.percentage }}%;">{{ s.percentage }}%
+
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td>
+
+                {% if s.status == "Excellent" %}
+
+                <span class="badge rounded-pill bg-success">
+                    Excellent
+                </span>
+
+                {% elif s.status == "Good" %}
+
+                <span class="badge rounded-pill bg-warning text-dark">
+                    Good
+                </span>
+
+                {% else %}
+
+                <span class="badge rounded-pill bg-danger">
+                    Warning
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+            <div class="btn-group" role="group">
+                <a href="/student/{{s.id}}"
+                class="btn btn-sm btn-primary">
+                View
+                </a>
+
+                <a href="/capture_face/{{s.id}}"
+                class="btn btn-sm btn-info">
+                Face
+                </a>
+
+                <a href="/edit_student/{{s.id}}"
+                class="btn btn-sm btn-warning">
+                Edit
+                </a>
+
+                <a href="/delete_student/{{s.id}}"
+                class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this student?')">
+                Delete
+                </a>
+                </div>
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+    </table>
+        </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

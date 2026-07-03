@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Intruder Detection Records
+    </h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Timestamp</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in records %}
+
+                    <tr>
+
+                        <td>{{ row[0] }}</td>
+
+                        <td>
+
+                            <img
+                                src="/{{ row[1] }}"
+                                width="120"
+                                class="img-thumbnail"
+                            >
+
+                        </td>
+
+                        <td>{{ row[2] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

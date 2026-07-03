@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    
+<div class="mb-4">
+
+    <h2 class="fw-bold">
+        Student Profile
+    </h2>
+
+    <p class="text-muted mb-0">
+        Attendance analytics and AI performance insights
+    </p>
+
+</div>
+
+
+ <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-3 text-center">
+
+                {% if student[3] %}
+                <img
+                src="{{ url_for('static',
+                filename='photos/' + student[3]) }}"
+                class="rounded-circle shadow border border-4 border-white"
+                width="200"
+                height="200"
+                style="object-fit:cover;"
+                >
+                <div class="mt-3">
+
+                <span class="badge bg-primary">
+                ID : {{ student[0] }}
+                </span>
+
+
+</div>
+
+                {% else %}
+
+                <img
+                    src="{{ url_for('static',
+                    filename='photos/default.png') }}"
+                    class="rounded-circle"
+                    width="180">
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-9">
+
+                <h2 class="fw-bold mb-1">
+                    {{ student[1] }}
+                </h2>
+                <div class="mt-3 d-flex gap-2">
+
+                <a href="/report/{{ student[0] }}"
+                class="btn btn-success shadow-sm">
+
+                <i class="fa-solid fa-file-pdf"></i>
+                Download Report
+
+                </a>
+
+                <a href="/students"
+                class="btn btn-outline-primary">
+
+                <i class="bi bi-arrow-left"></i>
+                Back
+
+                </a>
+
+                </div>
+                <p class="text-muted mb-3">
+                    Roll No: {{ student[2] }}
+                </p>
+                <p class="text-success fw-semibold">
+                    AI Attendance Score: {{ attendance_percentage }}%
+                </p>
+                <div class="d-flex gap-3">
+
+                <span class="badge bg-primary">
+
+                    Attendance:
+                    {{ attendance_percentage }}%
+
+                </span>
+
+                <span class="badge bg-success">
+
+                    Present:
+                    {{ total_present }}
+
+                </span>
+
+                <span class="badge bg-dark">
+
+                    {{ risk_level }}
+
+                </span>
+
+</div>
+                <div class="row mt-4">
+
+                    <div class="col-md-4">
+
+                        <div class="card dashboard-card kpi-blue">
+
+                            <div class="card-body text-center">
+
+                                <i class="bi bi-calendar-check-fill fs-2"></i>
+
+                                    <h6 class="mt-2">
+                                        Total Attendance
+                                    </h6>
+
+                                <h2>{{ total_present }}</h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="card dashboard-card kpi-green">
+
+                            <div class="card-body text-center">
+
+                                <i class="bi bi-bar-chart-fill fs-2"></i>
+
+                                    <h6 class="mt-2">
+                                        Attendance %
+                                    </h6>
+
+                                <h2>{{ attendance_percentage }}%</h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="card dashboard-card kpi-dark">
+
+                            <div class="card-body text-center">
+
+                                <i class="bi bi-shield-fill-exclamation fs-2"></i>
+
+                                    <h6 class="text-light">
+                                    Current Risk Assessment
+                                    </h6>
+
+                                <h2 class="fw-bold">
+                                    {{ risk_level }}
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+</div>
+    </div>
+
+    </div>
+
+<div class="row mt-4">
+
+    <!-- Attendance History -->
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-white">
+
+                <h5 class="mb-0">
+                    Attendance History
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                            <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for row in attendance_records %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+
+                        <td>
+
+                            {% if row[2] == "Present" %}
+
+                            <span class="badge bg-success">
+                                Present
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+                                Absent
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AI Insights -->
+
+    <div class="col-lg-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-cpu me-2"></i>
+                    AI Insights
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                Current Risk Assessment
+                </h6>
+
+                {% if risk_level == "High" %}
+
+                <span class="badge rounded-pill px-3 py-2 bg-danger">
+                    {{ risk_level }}
+                </span>
+
+                {% elif risk_level == "Medium" %}
+
+                <span class="badge rounded-pill px-3 py-2 bg-warning text-dark">
+                    {{ risk_level }}
+                </span>
+
+                {% else %}
+
+                <span class="badge rounded-pill px-3 py-2 bg-success">
+                    {{ risk_level }}
+                </span>
+
+                {% endif %}
+                <hr>
+
+            <div class="mt-3">
+
+                <h6 class="text-muted">
+                    AI Recommendation
+                </h6>
+
+                <p class="mb-0">
+                    {{ ai_status }}
+                </p>
+
+            </div>    
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header">
+        <i class="bi bi-graph-up-arrow me-2"></i>
+        Attendance Trend
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="studentChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx =
+document.getElementById("studentChart");
+
+new Chart(ctx, {
+
+    type: "line",
+
+    data: {
+
+        labels: {{ dates|tojson }},
+
+        datasets: [{
+
+            label: "Attendance",
+
+            data: {{ attendance_values|tojson }},
+
+            borderWidth: 3,
+
+            tension: 0.4,
+
+            fill: true,
+
+            borderColor: "#2563eb",
+
+            backgroundColor: "rgba(37,99,235,0.15)"
+
+        }]
+
+    },
+options: {
+
+    responsive: true,
+
+    plugins: {
+
+    legend: {
+        display: false
+    },
+
+    title: {
+
+        display: true,
+        text: 'Attendance Performance Trend',
+        font: {
+            size: 18
+        }
+
+    }
+
+    },
+
+    scales: {
+
+        y: {
+
+            beginAtZero: true,
+
+            grid: {
+                color: "#e5e7eb"
+            },
+
+            ticks: {
+                stepSize: 1
+            }
+
+        },
+
+        x: {
+
+            grid: {
+                display: false
+            }
+
+        }
+
+    }
+
+}
+    
+    
+
+});
+</script>
+{% endblock %}

@@ -1,38 +1,72 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Attendance Records</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block content %}
 
-<body>
+<div class="container mt-4">
 
-<div class="container">
+    <h2 class="mb-4">
+        SmartVision Attendance Center
+    </h2>
 
-    <h1>Attendance Records</h1>
+    <div class="card shadow p-4 mb-4">
 
-    <table>
+        <h4>Today's Attendance</h4>
 
-        <tr>
-            <th>Name</th>
-            <th>Time</th>
-        </tr>
+        <h1 class="text-success">
+            {{ today_count }}
+        </h1>
 
-        {% for row in records %}
-        <tr>
-            <td>{{ row[0] }}</td>
-            <td>{{ row[1] }}</td>
-        </tr>
-        {% endfor %}
+        <a
+            href="/start-attendance"
+            class="btn btn-primary btn-lg mt-3"
+        >
+            Start Face Recognition
+        </a>
 
-    </table>
+    </div>
 
-    <br>
+    <div class="card shadow">
 
-    <a href="/">Back</a>
+        <div class="card-header">
+
+            Recently Recognized Students
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Time</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in today_records %}
+
+                    <tr>
+
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

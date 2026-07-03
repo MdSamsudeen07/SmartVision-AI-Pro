@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Trained Models
+trained_model/*.yml
+
+# Dataset
+datasets/
+
+# Intruder Images
+intruders/
+
+# Generated Reports
+*.pdf
+*.xlsx
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
